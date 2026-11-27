@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+**/node_modules/**
+_node_modules
+
+# Coverage
+coverage
+
+# Transpiled files
+build
+dist
+.tsbuildinfo
+
+# pnpm uses npm for publishing a new version with
+# dependencies bundled but the npm lockfile is not needed
+# because pnpm use pnpm for installation
+package-lock.json
+yarn.lock
+
+# VS Code
+.vscode/
+!.vscode/tasks.js
+
+# JetBrains IDEs
+.idea/
+
+# Mise local override
+mise.local.toml
+
+# Misc
+.DS_Store
+.tmp

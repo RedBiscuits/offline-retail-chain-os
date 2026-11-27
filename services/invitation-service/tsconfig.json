@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    // output
+    "target": "ES2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2024"],
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "build",
+    "declaration": true, // set to `false` for an app, keep `true` for a library
+    "sourceMap": true,
+
+    // module interop
+    "importHelpers": true,
+    "resolveJsonModule": true,
+
+    // type safety
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    // build performance
+    "incremental": true,
+    "skipLibCheck": true,
+    "tsBuildInfoFile": ".tsbuildinfo",
+  },
+  "include": ["src"],
+}
