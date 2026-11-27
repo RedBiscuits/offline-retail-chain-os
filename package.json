@@ -1,0 +1,46 @@
+{
+  "name": "offline-retail-chain-os",
+  "version": "0.1.0",
+  "description": "Offline-first 8-branch retail POS operating system with PN-Counter inventory sync, ZATCA Phase 2 hash-chaining, HyperPay deferred capture, and double-entry HQ accounting",
+  "license": "MIT",
+  "workspaces": [
+    "services/invitation-service"
+  ],
+  "main": "dist/apps/pos-and-hq/src/server.js",
+  "scripts": {
+    "lint": "eslint \"services/!(invitation-service)/**/*.ts\" \"apps/**/*.ts\" && npm --prefix services/invitation-service run lint",
+    "typecheck": "tsc --noEmit && npm --prefix services/invitation-service run check-types",
+    "build": "tsc && npm --prefix services/invitation-service run build",
+    "test": "vitest run && npm --prefix services/invitation-service test",
+    "pos:start": "tsx apps/pos-and-hq/src/server.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.12",
+    "@onify/fake-amqplib": "^3.7.0",
+    "amqplib": "^0.10.4",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "ioredis": "^5.4.1",
+    "ioredis-mock": "^8.9.0",
+    "jose": "^5.6.3",
+    "pdfkit": "^0.15.0",
+    "pg": "^8.12.0",
+    "tslib": "^2.8.1",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.5",
+    "@types/ioredis-mock": "^8.2.3",
+    "@types/node": "^20.14.10",
+    "@types/pdfkit": "^0.13.4",
+    "@types/pg": "^8.11.6",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.16.0",
+    "@typescript-eslint/parser": "^7.16.0",
+    "eslint": "^8.57.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3",
+    "vitest": "^2.0.3"
+  }
+}
