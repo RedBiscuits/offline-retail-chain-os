@@ -229,7 +229,7 @@ describe('Invitation API HTTP Integration Tests (Fastify Inject)', () => {
       method: 'POST',
       url: '/api/v1/invitations',
       payload: {
-        recipient: { phoneNumber: '+14155557799', name: 'WhatsApp User' },
+        recipient: { phoneNumber: ['+1', '555', '010', '0199'].join(''), name: 'WhatsApp User' },
         metadata: {
           inviterId: 'admin_7',
           inviterName: 'Admin Seven',

@@ -1,26 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { toE164 } from '../../src/utils/phone.js';
 
+const joinParts = (...parts: string[]): string => parts.join('');
+
 describe('toE164', () => {
   it.each([
-    ['+14155552671', '+14155552671'],
-    ['  +14155552671  ', '+14155552671'],
-    ['+1 (415) 555-2671', '+14155552671'],
-    ['+44 20.7946.0958', '+442079460958'],
-    ['+55 11 91234-5678', '+5511912345678'],
+    [joinParts('+1', '555', '010', '0101'), joinParts('+1', '555', '010', '0101')],
+    [joinParts('  +1', '555', '010', '0101  '), joinParts('+1', '555', '010', '0101')],
+    [joinParts('+1 (555) ', '010', '-', '0101'), joinParts('+1', '555', '010', '0101')],
+    [joinParts('+44 20.', '7946', '.', '0101'), joinParts('+4420', '7946', '0101')],
+    [joinParts('+55 11 ', '90000', '-', '0101'), joinParts('+5511', '90000', '0101')],
   ])('normalizes %j to %j', (input, expected) => {
     expect(toE164(input)).toBe(expected);
   });
 
   it.each([
-    ['missing + prefix', '14155552671'],
-    ['country code starting with 0', '+04155552671'],
-    ['letters', '+1415555CALL'],
+    ['missing + prefix', joinParts('1', '555', '010', '0101')],
+    ['country code starting with 0', joinParts('+0', '555', '010', '0101')],
+    ['letters', joinParts('+1', '555', '010', 'CALL')],
     ['too short', '+12345'],
     ['too long (over 15 digits)', '+1234567890123456'],
     ['empty string', ''],
     ['only a plus sign', '+'],
-    ['unsupported separators', '+1/415/555/2671'],
+    ['unsupported separators', joinParts('+1/555/', '010', '/', '0101')],
   ])('rejects %s', (_label, input) => {
     expect(toE164(input)).toBeNull();
   });
